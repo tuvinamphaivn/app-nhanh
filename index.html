@@ -373,7 +373,7 @@ window.addEventListener('error', function (e) {
    File được bọc trong cặp thẻ script để Apps Script giữ nguyên mã (không đổi dấu nhỏ hơn thành &lt;).
    Index.html nhúng nguyên file; server bỏ cặp thẻ rồi chạy bằng new Function. */
 var AN = (function () {
-  var VERSION = '2026-12-22.4';
+  var VERSION = '2026-12-22.5';
   var DAY = 86400000, MONTH = 30.4375 * DAY;
   var INTERNAL = 'Chuyển nội bộ';
 
@@ -1054,7 +1054,7 @@ var AN = (function () {
 <script>
 let APP_URL = "";
 const IS_PWA = !!window.IS_PWA;
-const APP_VERSION = '2026-12-22.4', SERVER_OK = ['2026-12-22.4'];
+const APP_VERSION = '2026-12-22.5', SERVER_OK = ['2026-12-22.5'];
 const INTERNAL = 'Chuyển nội bộ', UNCAT = 'Chưa phân loại';
 /* ---- Bắt lỗi: 1 phần lỗi không làm hỏng cả app, và báo rõ lỗi ở đâu ---- */
 function stackInfo(e) {

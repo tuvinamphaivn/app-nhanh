@@ -1,6 +1,6 @@
 /* Service worker: lưu giao diện trên điện thoại để mở là hiện (kể cả khi mất mạng). Dữ liệu gọi máy chủ không lưu ở đây.
  * Giao diện mới tải từ máy chủ Apps Script được lưu ở bộ nhớ 'chi-tieu-latest' (./__shell) và dùng nếu mới hơn bản trên GitHub. */
-const BUILT = '2026-12-22.4';
+const BUILT = '2026-12-22.5';
 const CACHE = 'chi-tieu-' + BUILT, LATEST = 'chi-tieu-latest';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 function verCmp(a, b) {
