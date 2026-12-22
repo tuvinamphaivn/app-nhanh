@@ -373,7 +373,7 @@ window.addEventListener('error', function (e) {
    File được bọc trong cặp thẻ script để Apps Script giữ nguyên mã (không đổi dấu nhỏ hơn thành &lt;).
    Index.html nhúng nguyên file; server bỏ cặp thẻ rồi chạy bằng new Function. */
 var AN = (function () {
-  var VERSION = '2026-12-22.3';
+  var VERSION = '2026-12-22.4';
   var DAY = 86400000, MONTH = 30.4375 * DAY;
   var INTERNAL = 'Chuyển nội bộ';
 
@@ -1054,7 +1054,7 @@ var AN = (function () {
 <script>
 let APP_URL = "";
 const IS_PWA = !!window.IS_PWA;
-const APP_VERSION = '2026-12-22.3', SERVER_OK = ['2026-12-22.3'];
+const APP_VERSION = '2026-12-22.4', SERVER_OK = ['2026-12-22.4'];
 const INTERNAL = 'Chuyển nội bộ', UNCAT = 'Chưa phân loại';
 /* ---- Bắt lỗi: 1 phần lỗi không làm hỏng cả app, và báo rõ lỗi ở đâu ---- */
 function stackInfo(e) {
@@ -1078,7 +1078,7 @@ function warnBox() {
     ${S.warnings.map(w => `<div class="small muted" style="margin-top:4px;word-break:break-all">${esc(w)}</div>`).join('')}</div>` : '';
 }
 window.addEventListener('error', ev => { try { toast('⚠️ ' + (ev.message || 'Lỗi')); } catch (x) { } });
-const GROUP_ORDER = ['Thiết yếu', 'Mong muốn', 'Tài chính & Gia đình', 'Khác', 'Thu nhập'];
+const GROUP_ORDER = ['Thiết yếu', 'Mong muốn', 'Tài chính', 'Gia đình', 'Tài chính & Gia đình', 'Khác', 'Thu nhập'];
 const GROUP_COLORS = ['var(--g1)', 'var(--g2)', 'var(--g3)', 'var(--g4)', 'var(--g5)', 'var(--g6)'];
 const AVATAR_COLORS = ['#0c7a5a', '#d4497a', '#3d6fd8', '#e08a1e', '#8a5cd0'];
 const S = { tab: 'home', period: { key: 'month' }, person: 'all', acct: 'all', specs: [], back: null, f: { type: 'all', cat: '', q: '' }, sel: null, tx: [], discovered: null };
