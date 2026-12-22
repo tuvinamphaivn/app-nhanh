@@ -227,16 +227,14 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
   /* Phân tích */
   .donut-wrap { display: flex; align-items: center; gap: 16px; padding: 16px; }
   .donut-wrap svg { width: 132px; height: 132px; flex: none; }
-  .dleg { flex: 1; min-width: 0; display: grid; gap: 7px; font-size: 13px; }
-  .dleg div { display: flex; justify-content: space-between; gap: 8px; }
-  .dleg .lg { cursor: pointer; align-items: flex-start; border-radius: 8px; padding: 2px 4px; margin: 0 -4px; }
+  .dleg { flex: 1; min-width: 0; display: grid; gap: 10px; font-size: 13.5px; }
+  .dleg .lg { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: baseline; cursor: pointer; border-radius: 8px; padding: 3px 6px; margin: 0 -6px; }
   .dleg .lg:active { background: var(--chip); }
-  .dleg .lg .r { text-align: right; flex: none; }
-  .dleg .mom { display: block; font-size: 11px; color: var(--faint); font-weight: 500; margin-top: 1px; white-space: nowrap; }
-  .dleg .mom .delta { font-size: 10.5px; padding: 0 4px; }
+  .dleg .lg .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 560; }
+  .dleg .lg .amt { grid-column: 1 / -1; padding-left: 15px; font-size: 12px; font-weight: 450; color: var(--muted); }
+  .dleg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
   .delta.flat { color: var(--muted); background: var(--chip); }
   .donut-wrap circle[onclick] { cursor: pointer; }
-  .dleg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
   .catrow { padding: 11px 14px; cursor: pointer; }
   .catrow + .catrow { border-top: 1px solid var(--line); }
   .catrow .top2 { display: flex; align-items: center; gap: 10px; }
@@ -375,7 +373,7 @@ window.addEventListener('error', function (e) {
    File được bọc trong cặp thẻ script để Apps Script giữ nguyên mã (không đổi dấu nhỏ hơn thành &lt;).
    Index.html nhúng nguyên file; server bỏ cặp thẻ rồi chạy bằng new Function. */
 var AN = (function () {
-  var VERSION = '2026-12-22.2';
+  var VERSION = '2026-12-22.3';
   var DAY = 86400000, MONTH = 30.4375 * DAY;
   var INTERNAL = 'Chuyển nội bộ';
 
@@ -1056,7 +1054,7 @@ var AN = (function () {
 <script>
 let APP_URL = "";
 const IS_PWA = !!window.IS_PWA;
-const APP_VERSION = '2026-12-22.2', SERVER_OK = ['2026-12-22.2'];
+const APP_VERSION = '2026-12-22.3', SERVER_OK = ['2026-12-22.3'];
 const INTERNAL = 'Chuyển nội bộ', UNCAT = 'Chưa phân loại';
 /* ---- Bắt lỗi: 1 phần lỗi không làm hỏng cả app, và báo rõ lỗi ở đâu ---- */
 function stackInfo(e) {
@@ -1443,14 +1441,8 @@ function prevRangeOf(R) {
     return { start: p.getTime(), end: R.start, label: R.months === 1 ? 'T' + (p.getMonth() + 1) : 'Kỳ trước' }; }
   const len = R.end - R.start; return { start: R.start - len, end: R.start, label: 'Kỳ trước' };
 }
-function shareMom(now, prev, prevLabel, upIsGood) {
-  if (!(prev > 0)) return now > 0 ? `<span class="mom">${prevLabel} 0% · <span class="delta flat">mới</span></span>` : '';
-  const d = now / prev - 1, flat = Math.abs(d) < 0.005;
-  const cls = flat ? 'flat' : ((d > 0) === !!upIsGood ? 'down' : 'up');   // .down = xanh (tốt), .up = đỏ
-  return `<span class="mom">${prevLabel} ${pct(prev, prev < 0.1 ? 1 : 0)} · <span class="delta ${cls}">${flat ? '=' : (d > 0 ? '▲' : '▼') + ' ' + pct(Math.abs(d))}</span></span>`;
-}
-function legendRow(name, color, share, momHtml, onclick, sub) {
-  return `<div class="lg" onclick="${onclick}"><span class="ellip"><i style="background:${color}"></i>${esc(name)}${sub ? `<span class="mom">${sub}</span>` : ''}</span><span class="r"><b class="num">${pct(share, share < 0.1 ? 1 : 0)}</b>${momHtml}</span></div>`;
+function legendRow(name, color, share, onclick, sub) {
+  return `<div class="lg" onclick="${onclick}"><span class="nm"><i style="background:${color}"></i>${esc(name)}</span><b class="num">${pct(share, share < 0.1 ? 1 : 0)}</b>${sub ? `<span class="amt num">${sub}</span>` : ''}</div>`;
 }
 function sumBy(list, valFn, keyFn) { const m = {}; list.forEach(t => { const v = valFn(t); if (v > 0) { const k = keyFn(t); m[k] = (m[k] || 0) + v; } }); return m; }
 
@@ -1459,7 +1451,7 @@ function incomeChart(list, total, prevList, prevLabel) {
   const prevTotal = Object.values(prv).reduce((a, b) => a + b, 0);
   const items = Object.keys(cur).sort((a, b) => cur[b] - cur[a]).map((name, i) => ({ name, v: cur[name], c: GROUP_COLORS[i % GROUP_COLORS.length], on: `openList(${spec({ title: name, cat: name })})` }));
   return `<div class="sec"><div class="sec-h"><h2>Thu nhập theo danh mục</h2><span class="small muted">bấm để xem &amp; sửa</span></div><div class="card">${items.length ? `<div class="donut-wrap">${donut(items, total, 'Tổng thu')}<div class="dleg">${items.map(x =>
-    legendRow(x.name, x.c, x.v / Math.max(1, total), shareMom(x.v / Math.max(1, total), prevTotal ? (prv[x.name] || 0) / prevTotal : 0, prevLabel, true), x.on, money(x.v))).join('')}</div></div>
+    legendRow(x.name, x.c, x.v / Math.max(1, total), x.on, money(x.v))).join('')}</div></div>
     <div style="border-top:1px solid var(--line)">${items.map(x => incomeRow(x, total, prevTotal ? (prv[x.name] || 0) / prevTotal : 0, prv[x.name] || 0, prevLabel)).join('')}</div>` : '<div class="empty">Chưa có khoản thu trong kỳ này</div>'}</div></div>`;
 }
 function incomeRow(x, total, prevShare, prevAmt, prevLabel) {
@@ -1478,15 +1470,12 @@ function viewAna() {
   Object.keys(comp).forEach(c => { if (c === INTERNAL || comp[c].amount <= 0) return; const g = catGroup(c); (groups[g] = groups[g] || { total: 0, cats: [] }); groups[g].total += comp[c].amount; groups[g].cats.push(c); });
   const gnames = Object.keys(groups).sort((a, b) => groupOrder(a) - groupOrder(b) || groups[b].total - groups[a].total);
   const PR = prevRangeOf(R), prevList = AN.filter(baseTx(), { start: PR.start, end: PR.end, person: S.person });
-  const prevG = sumBy(prevList, t => t.category === INTERNAL ? 0 : AN.spend(t), t => catGroup(t.category));
-  const prevChi = Object.values(prevG).reduce((a, b) => a + b, 0);
   const top = AN.topCounterparties(list, 6);
   const budgeted = single ? S.cats.filter(c => c.budget > 0 && c.type === 'Chi') : [];
   return `
     <div class="sec-h" style="margin-top:4px"><h2>Chi theo nhóm</h2><span class="small muted">bấm để xem &amp; sửa</span></div>
     <div class="card"><div class="donut-wrap">${donut(gnames.map((g, i) => ({ v: groups[g].total, c: GROUP_COLORS[i % GROUP_COLORS.length], on: `openList(${spec({ title: g, group: g })})` })), sm.chi)}
-      <div class="dleg">${gnames.length ? gnames.map((g, i) => legendRow(g, GROUP_COLORS[i % GROUP_COLORS.length], groups[g].total / Math.max(1, sm.chi),
-        shareMom(groups[g].total / Math.max(1, sm.chi), prevChi ? (prevG[g] || 0) / prevChi : 0, PR.label, false), `openList(${spec({ title: g, group: g })})`, money(groups[g].total))).join('') : '<span class="muted">Chưa có khoản chi</span>'}</div></div></div>
+      <div class="dleg">${gnames.length ? gnames.map((g, i) => legendRow(g, GROUP_COLORS[i % GROUP_COLORS.length], groups[g].total / Math.max(1, sm.chi), `openList(${spec({ title: g, group: g })})`, money(groups[g].total))).join('') : '<span class="muted">Chưa có khoản chi</span>'}</div></div></div>
 
     ${safe('Thu nhập theo danh mục', () => incomeChart(list, sm.thu, prevList, PR.label))}
     ${acctSection(list, sm)}
